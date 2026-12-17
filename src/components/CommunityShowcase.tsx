@@ -11,14 +11,14 @@ const showcaseImages = [
 
 export const CommunityShowcase = () => {
   return (
-    <section id="showcase" className="relative w-full bg-surface border-t border-outline-variant/50 py-gutter-xl">
+    <section id="showcase" className="relative w-full bg-[#0A0A0B] border-t border-white/10 py-gutter-xl">
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
         {/* Header */}
         <div className="text-center mb-gutter-xl">
-          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-on-surface uppercase">
+          <h2 className="font-display text-3xl md:text-5xl font-extrabold tracking-tight text-white uppercase">
             Your Desk. Your Rules.
           </h2>
-          <p className="font-sans text-base md:text-lg font-medium text-on-surface-variant max-w-3xl mx-auto mt-3">
+          <p className="font-sans text-base md:text-lg font-medium text-neutral-400 max-w-3xl mx-auto mt-3">
             Lihat bagaimana komunitas Keebvibe memadukan keyboard custom ke dalam meja kerja harian mereka. Dari sudut kerja minimalis hingga setup gaming profesional.
           </p>
         </div>
@@ -30,7 +30,7 @@ export const CommunityShowcase = () => {
             {showcaseImages.map((img) => (
               <div
                 key={`card-${img.id}`}
-                className="flex-shrink-0 w-[280px] md:w-72 h-[280px] md:h-72 rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/40 shadow-sm hover:shadow-md transition-colors duration-200"
+                className="flex-shrink-0 w-[280px] md:w-72 h-[280px] md:h-72 rounded-2xl overflow-hidden bg-[#1E1E20] border border-white/10 shadow-sm hover:shadow-md transition-colors duration-200"
               >
                 <img
                   src={img.src}
@@ -43,7 +43,7 @@ export const CommunityShowcase = () => {
             {showcaseImages.map((img) => (
               <div
                 key={`card-${img.id}-2`}
-                className="flex-shrink-0 w-[280px] md:w-72 h-[280px] md:h-72 rounded-2xl overflow-hidden bg-surface-container border border-outline-variant/40 shadow-sm hover:shadow-md transition-colors duration-200"
+                className="flex-shrink-0 w-[280px] md:w-72 h-[280px] md:h-72 rounded-2xl overflow-hidden bg-[#1E1E20] border border-white/10 shadow-sm hover:shadow-md transition-colors duration-200"
               >
                 <img
                   src={img.src}
@@ -62,11 +62,11 @@ export const CommunityShowcase = () => {
         {/* Promo Card Section */}
         <div className="mt-gutter-xl flex flex-col sm:flex-row gap-gutter-lg items-center justify-center text-center px-6">
           <div className="max-w-md">
-            <div className="rounded-2xl overflow-hidden bg-[#1E1E20] border border-outline-variant/40 shadow-lg p-gutter-lg flex flex-col items-center justify-center">
+            <div className="rounded-2xl overflow-hidden bg-[#1E1E20] border border-white/10 shadow-lg p-gutter-lg flex flex-col items-center justify-center">
               <h3 className="font-display text-2xl font-extrabold tracking-tight text-white mb-gutter-sm">
                 KEEBVIBE IN ACTION
               </h3>
-              <p className="font-sans text-sm font-medium text-neutral-300 mb-gutter-md">
+              <p className="font-sans text-sm font-medium text-neutral-400 mb-gutter-md">
                 Jangan ragu untuk berbagi setup keyboard custom Anda dengan komunitas kami.
               </p>
               <button
