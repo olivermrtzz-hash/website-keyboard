@@ -14,10 +14,6 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
     if (stored) setCartCount(parseInt(stored, 10));
   }, []);
 
-  const setActive = (section: string) => {
-    setActiveSection(section);
-  };
-
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
@@ -29,27 +25,33 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
         <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-gutter-xl">
           <a
             href="#hero"
-            onClick={() => setActive('hero')}
-            className={`flex items-center gap-1 px-gutter-sm py-2 rounded-lg transition-colors duration-state-change ${activeSection === 'hero' ? 'bg-white/10 text-white font-semibold' : 'text-white/80 hover:text-white hover:bg-white/5'} relative pb-2`}
+            onClick={() => setActiveSection('hero')}
+            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'hero' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
           >
-            <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-white rounded-full transition-all duration-300 ease-out ${activeSection === 'hero' ? 'w-full' : 'w-0'}"></span>
-            Beranda
+            <span className="relative flex flex-col items-center pb-1 group">
+              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'hero' ? 'w-full' : 'w-0'}"></span>
+              Beranda
+            </span>
           </a>
           <a
             href="#katalog"
-            onClick={() => setActive('katalog')}
-            className={`flex items-center gap-1 px-gutter-sm py-2 rounded-lg transition-colors duration-state-change ${activeSection === 'katalog' ? 'bg-white/10 text-white font-semibold' : 'text-white/80 hover:text-white hover:bg-white/5'} relative pb-2`}
+            onClick={() => setActiveSection('katalog')}
+            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'katalog' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
           >
-            <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-white rounded-full transition-all duration-300 ease-out ${activeSection === 'katalog' ? 'w-full' : 'w-0'}"></span>
-            Katalog
+            <span className="relative flex flex-col items-center pb-1 group">
+              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'katalog' ? 'w-full' : 'w-0'}"></span>
+              Katalog
+            </span>
           </a>
           <a
             href="#tuning"
-            onClick={() => setActive('tuning')}
-            className={`flex items-center gap-1 px-gutter-sm py-2 rounded-lg transition-colors duration-state-change ${activeSection === 'tuning' ? 'bg-white/10 text-white font-semibold' : 'text-white/80 hover:text-white hover:bg-white/5'} relative pb-2`}
+            onClick={() => setActiveSection('tuning')}
+            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'tuning' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
           >
-            <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-white rounded-full transition-all duration-300 ease-out ${activeSection === 'tuning' ? 'w-full' : 'w-0'}"></span>
-            Tuning Lab
+            <span className="relative flex flex-col items-center pb-1 group">
+              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'tuning' ? 'w-full' : 'w-0'}"></span>
+              Tuning Lab
+            </span>
           </a>
         </nav>
 
