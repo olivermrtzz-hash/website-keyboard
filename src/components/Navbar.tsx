@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 function materialSymbol(name: string, className?: string) {
   return <span className={`material-symbols-outlined ${className || ''}`} aria-hidden="true">{name}</span>;
@@ -7,12 +7,38 @@ function materialSymbol(name: string, className?: string) {
 export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [cartCount, setCartCount] = React.useState(0);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = React.useState('hero');
+  const [hoveredMenu, setHoveredMenu] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const stored = sessionStorage.getItem('keebvibe-cart-count');
     if (stored) setCartCount(parseInt(stored, 10));
   }, []);
+
+  const underlineStyle = (isActive: boolean, isHovered: boolean) => ({
+    position: 'absolute' as const,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '2px',
+    backgroundColor: '#FFFFFF',
+    borderRadius: '999px',
+    width: isActive || isHovered ? '100%' : '0%',
+    transition: 'width 0.3s ease-out',
+    pointerEvents: 'none' as const,
+  });
+
+  const linkContainerStyle = {
+    position: 'relative' as const,
+    paddingBottom: 6,
+    display: 'inline-block',
+  };
+
+  const menuItems = [
+    { id: 'hero', label: 'Beranda', href: '#hero' },
+    { id: 'katalog', label: 'Katalog', href: '#katalog' },
+    { id: 'tuning', label: 'Tuning Lab', href: '#tuning' },
+  ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
@@ -23,36 +49,25 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
         </a>
 
         <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-gutter-xl">
-          <a
-            href="#hero"
-            onClick={() => setActiveSection('hero')}
-            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'hero' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
-          >
-            <span className="relative flex flex-col items-center pb-1 group">
-              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'hero' ? 'w-full' : 'w-0'}"></span>
-              Beranda
-            </span>
-          </a>
-          <a
-            href="#katalog"
-            onClick={() => setActiveSection('katalog')}
-            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'katalog' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
-          >
-            <span className="relative flex flex-col items-center pb-1 group">
-              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'katalog' ? 'w-full' : 'w-0'}"></span>
-              Katalog
-            </span>
-          </a>
-          <a
-            href="#tuning"
-            onClick={() => setActiveSection('tuning')}
-            className={`flex items-center gap-1 pb-1 transition-colors duration-state-change ${activeSection === 'tuning' ? 'text-white font-semibold' : 'text-white/80 hover:text-white'}`}
-          >
-            <span className="relative flex flex-col items-center pb-1 group">
-              <span className="absolute bottom-0 left-0 h-[2px] bg-white rounded-full transition-all duration-300 ${activeSection === 'tuning' ? 'w-full' : 'w-0'}"></span>
-              Tuning Lab
-            </span>
-          </a>
+          {menuItems.map((item) => {
+            const isActive = activeSection === item.id;
+            const isHovered = hoveredMenu === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => { setActiveSection(item.id); setHoveredMenu(null); }}
+                onMouseEnter={() => setHoveredMenu(item.id)}
+                onMouseLeave={() => setHoveredMenu(null)}
+                className={`flex items-center gap-1 text-${isActive ? 'white' : 'white/80'} font-${isActive ? 'semibold' : 'medium'} hover:text-white transition-colors duration-state-change`}
+              >
+                <span style={linkContainerStyle}>
+                  <span style={underlineStyle(isActive, isHovered)} />
+                  {item.label}
+                </span>
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-gutter-sm">
