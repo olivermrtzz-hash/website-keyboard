@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 
 const showcaseImages = [
   { id: 1, src: '/images/landingpagehd.jpg', alt: 'Desk setup mechanical keyboard crimson' },
@@ -10,8 +11,29 @@ const showcaseImages = [
 ];
 
 export const CommunityShowcase = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    const el = sectionRef.current;
+    if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="showcase" className="relative w-full bg-[#0A0A0B] border-t border-white/10 py-gutter-xl">
+    <section
+      id="showcase"
+      ref={sectionRef}
+      className={`relative w-full bg-[#0A0A0B] border-t border-white/10 py-gutter-xl reveal ${isVisible ? 'visible' : ''} reveal-delay-2`}
+    >
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
         {/* Header */}
         <div className="text-center mb-gutter-xl">

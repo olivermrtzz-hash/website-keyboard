@@ -1,4 +1,5 @@
 import { PRODUCTS } from '../data/products';
+import { motion } from 'framer-motion';
 
 type HeroProps = {
   onProductSelect: (id: string) => void;
@@ -7,6 +8,19 @@ type HeroProps = {
 
 export const Hero = ({ onProductSelect, onExplore }: HeroProps) => {
   const activeProduct = PRODUCTS[0];
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15, delayChildren: 0.1 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" as const } },
+  };
 
   return (
     <section
@@ -33,14 +47,28 @@ export const Hero = ({ onProductSelect, onExplore }: HeroProps) => {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-3xl px-6">
-        <h1 className="font-display text-5xl md:text-7xl font-bold tracking-tight text-white drop-shadow-sm">
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 max-w-3xl px-6"
+      >
+        <motion.h1
+          variants={itemVariants}
+          className="font-display text-5xl md:text-7xl font-bold tracking-tight text-white drop-shadow-sm"
+        >
           Keebvibe Studio
-        </h1>
-        <p className="font-sans text-lg md:text-xl font-medium text-neutral-200 mt-4 max-w-2xl mx-auto">
+        </motion.h1>
+        <motion.p
+          variants={itemVariants}
+          className="font-sans text-lg md:text-xl font-medium text-neutral-200 mt-4 max-w-2xl mx-auto"
+        >
           Presisi CNC aluminium merah crimson dengan karakter suara taktil yang solid.
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-gutter-sm">
+        </motion.p>
+        <motion.div
+          variants={itemVariants}
+          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-gutter-sm"
+        >
           <button
             type="button"
             onClick={() => onProductSelect(activeProduct.id)}
@@ -61,8 +89,8 @@ export const Hero = ({ onProductSelect, onExplore }: HeroProps) => {
             </span>
             <span>Belanja Katalog</span>
           </button>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

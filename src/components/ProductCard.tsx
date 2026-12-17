@@ -1,12 +1,21 @@
 import type { Product } from '../data/products';
 import { formatRupiah } from '../data/products';
+import { useEffect, useState } from 'react';
 
 type ProductCardProps = {
   product: Product;
   onSelect: (id: string) => void;
+  delay?: number;
 };
 
-export const ProductCard = ({ product, onSelect }: ProductCardProps) => {
+export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), delay);
+    return () => clearTimeout(timer);
+  }, [delay]);
+
   // Filter out empty specs (-) for non-keyboard products
   const specItems: { label: string; value: string }[] = [
     { label: 'SW', value: product.spec.switch },
@@ -16,7 +25,9 @@ export const ProductCard = ({ product, onSelect }: ProductCardProps) => {
   ].filter((item) => item.value !== '-');
 
   return (
-    <article className="build-card h-full bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-state-change ease-state-change group flex flex-col">
+    <article
+      className={`build-card h-full bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-state-change ease-state-change group flex flex-col reveal ${isVisible ? 'visible' : ''} reveal-delay-${Math.min(3, Math.ceil(delay / 100))}`}
+    >
       <div className="flex flex-col gap-gutter-md">
         <div className="relative aspect-[16/10] rounded-md overflow-hidden bg-surface-container group-hover:scale-105 transition-transform duration-500 ease-state-change">
           <img src={product.image} alt={product.name} className="w-full h-full object-cover object-center" loading="lazy" width="400" height="250" onError={(e) => { e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23F0EDE9'/%3E%3Ctext x='200' y='125' font-family='Plus Jakarta Sans' font-size='16' fill='%2358413D' text-anchor='middle'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E"; }} />
