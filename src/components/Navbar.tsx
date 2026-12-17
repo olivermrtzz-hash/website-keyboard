@@ -41,7 +41,7 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl backdrop-saturate-150 bg-black/55 border-b border-white/10 text-white">
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
         <a href="#" className="flex items-baseline gap-gutter-sm group" onClick={(e) => e.preventDefault()}>
           <span className="font-display text-display-lg-mobile md:text-display-lg font-extrabold tracking-tight text-white">KEEBVIBE</span>

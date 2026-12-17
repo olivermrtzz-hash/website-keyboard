@@ -51,7 +51,7 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
       </div>
 
       {/* Panel Konten Bawah (overlapping foto) */}
-      <div className="-mt-5 relative z-10 rounded-t-3xl p-5 bg-white text-neutral-900 dark:bg-[#111215] dark:text-white">
+      <div className="-mt-5 relative z-10 rounded-t-3xl p-5 border-t border-neutral-200/80 dark:border-white/10 bg-white text-[#111827] dark:bg-[#18181B] dark:text-white">
         {/* Judul Produk */}
         <h3 className="text-lg font-bold tracking-tight line-clamp-1 mb-1.5 cursor-pointer hover:underline hover:text-accent transition-colors" onClick={() => onSelect(product.id)}>
           {product.name}
@@ -60,7 +60,7 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
         {/* Dua Pill Tag */}
         <div className="inline-flex gap-1.5 mt-1.5">
           {pillTags.map((tag) => (
-            <span key={tag.key} className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded border border-neutral-300 dark:border-white/20 text-neutral-600 dark:text-neutral-300 bg-white/50 dark:bg-white/5">
+            <span key={tag.key} className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded border border-neutral-300 dark:border-white/20 text-neutral-700 dark:text-neutral-300 bg-neutral-100 dark:bg-[#18181B]">
               {tag.label}
             </span>
           ))}
@@ -80,7 +80,7 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); onSelect(product.id); }}
-            className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-[#2B2D38] hover:bg-[#1F2129] dark:bg-[#B91C1C] dark:hover:bg-[#991B1B] transition-colors cursor-pointer"
+            className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] transition-colors cursor-pointer"
           >
             Add to Cart
           </button>
