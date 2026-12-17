@@ -1,13 +1,12 @@
 
-
 const showcaseImages = [
-  { id: 1, src: '/images/kb_github1.jpg', alt: 'Desk setup mechanical keyboard' },
-  { id: 2, src: '/images/kb_github2.jpg', alt: 'Custom keyboard desktop' },
-  { id: 3, src: '/images/kb_github3.jpg', alt: 'Keyboard desk setup' },
-  { id: 4, src: '/images/kb_github4.jpg', alt: 'Mechanical keyboard workspace' },
+  { id: 1, src: '/images/landingpagehd.jpg', alt: 'Desk setup mechanical keyboard crimson' },
+  { id: 2, src: '/images/kb_github1.jpg', alt: 'Custom keyboard desktop' },
+  { id: 3, src: '/images/hero.jpg', alt: 'Keyboard desk setup' },
+  { id: 4, src: '/images/kb_github3.jpg', alt: 'Mechanical keyboard workspace' },
   { id: 5, src: '/images/keycap1.jpg', alt: 'Keycap set desk' },
   { id: 6, src: '/images/accessory1.jpg', alt: 'Keyboard accessory desk' },
-  { id: 7, src: '/images/hero.jpg', alt: 'Keebvibe studio desk' },
+  { id: 7, src: '/images/kb_github4.jpg', alt: 'Keebvibe studio desk' },
 ];
 
 export const CommunityShowcase = () => {
@@ -25,10 +24,10 @@ export const CommunityShowcase = () => {
         </div>
 
         {/* Infinite Marquee Carousel */}
-        <div className="relative w-full overflow-hidden bg-surface dark:bg-[#0A0A0B]">
-          {/* Fade overlays */}
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-surface/80 to-transparent dark:from-[#0A0A0B]/80 pointer-events-none z-10" />
-          <div className="absolute inset-0 w-full h-full bg-gradient-to-l from-surface/80 to-transparent dark:from-[#0A0A0B]/80 pointer-events-none z-10 right-0" />
+        <div className="relative w-full overflow-hidden">
+          {/* Subtle fade edges - thin at edges only */}
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-surface/80 to-transparent dark:from-[#0A0A0B]/80 pointer-events-none z-10 w-16 md:w-24" />
+          <div className="absolute inset-0 w-full h-full bg-gradient-to-l from-surface/80 to-transparent dark:from-[#0A0A0B]/80 pointer-events-none z-10 right-0 w-16 md:w-24" />
 
           <div className="relative flex gap-gutter-lg animate-[marquee_30s_linear_infinite] pt-gutter-md pb-gutter-md">
             {/* Duplicate items for seamless loop */}
@@ -43,9 +42,6 @@ export const CommunityShowcase = () => {
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-black/20 dark:bg-white/10 group-hover:bg-black/0 dark:group-hover:bg-white/0 transition-colors duration-200 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-accent dark:text-accent text-2xl">keyboard</span>
-                </div>
               </div>
             ))}
             {showcaseImages.map((img) => (
@@ -59,9 +55,6 @@ export const CommunityShowcase = () => {
                   className="w-full h-full object-cover object-center"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-black/20 dark:bg-white/10 group-hover:bg-black/0 dark:group-hover:bg-white/0 transition-colors duration-200 flex items-center justify-center">
-                  <span className="material-symbols-outlined text-accent dark:text-accent text-2xl">keyboard</span>
-                </div>
               </div>
             ))}
           </div>
