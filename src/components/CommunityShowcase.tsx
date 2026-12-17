@@ -63,10 +63,10 @@ export const CommunityShowcase = () => {
         <div className="mt-gutter-xl flex flex-col sm:flex-row gap-gutter-lg items-center justify-center text-center px-6">
           <div className="max-w-md">
             <div className="rounded-2xl overflow-hidden bg-[#1E1E20] border border-outline-variant/40 shadow-lg p-gutter-lg flex flex-col items-center justify-center">
-              <h3 className="font-display text-2xl font-extrabold tracking-tight text-on-surface mb-gutter-sm">
+              <h3 className="font-display text-2xl font-extrabold tracking-tight text-white mb-gutter-sm">
                 KEEBVIBE IN ACTION
               </h3>
-              <p className="font-sans text-sm font-medium text-on-surface-variant mb-gutter-md">
+              <p className="font-sans text-sm font-medium text-neutral-300 mb-gutter-md">
                 Jangan ragu untuk berbagi setup keyboard custom Anda dengan komunitas kami.
               </p>
               <button
