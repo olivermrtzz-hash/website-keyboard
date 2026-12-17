@@ -16,53 +16,76 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
     return () => clearTimeout(timer);
   }, [delay]);
 
-  // Filter out empty specs (-) for non-keyboard products
-  const specItems: { label: string; value: string }[] = [
-    { label: 'SW', value: product.spec.switch },
-    { label: 'PL', value: product.spec.plate },
-    { label: 'MT', value: product.spec.mounting },
-    { label: 'KC', value: product.spec.keycap },
-  ].filter((item) => item.value !== '-');
+  // Pill tags: layout + profile suara
+  const pillTags = [
+    { label: product.spec.layout, key: 'layout' },
+    { label: product.profile, key: 'profile' },
+  ];
 
   return (
     <article
-      className={`build-card h-full bg-surface-container-lowest rounded-lg p-gutter-md border border-outline-variant/40 shadow-sm hover:shadow-md transition-all duration-state-change ease-state-change group flex flex-col reveal ${isVisible ? 'visible' : ''} reveal-delay-${Math.min(3, Math.ceil(delay / 100))}`}
+      className={`reveal ${isVisible ? 'visible' : ''} reveal-delay-${Math.min(3, Math.ceil(delay / 100))} group relative flex flex-col h-full rounded-3xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-1`}
     >
-      <div className="flex flex-col gap-gutter-md">
-        <div className="relative aspect-[16/10] rounded-md overflow-hidden bg-surface-container group-hover:scale-105 transition-transform duration-500 ease-state-change">
-          <img src={product.image} alt={product.name} className="w-full h-full object-cover object-center" loading="lazy" width="400" height="250" onError={(e) => { e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23F0EDE9'/%3E%3Ctext x='200' y='125' font-family='Plus Jakarta Sans' font-size='16' fill='%2358413D' text-anchor='middle'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E"; }} />
-          <div className="absolute top-gutter-sm left-gutter-sm px-gutter-sm py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-semibold px-3 py-1">{product.stockLabel}</div>
-        </div>
+      {/* Area Foto Produk */}
+      <div className="relative h-52 aspect-[4/3] bg-gradient-to-br from-neutral-200 to-neutral-300 dark:from-[#1E222B] dark:to-[#12151C] group-hover:scale-105 transition-transform duration-500 ease-state-change cursor-pointer overflow-hidden" onClick={() => onSelect(product.id)}>
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover object-center opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+          loading="lazy"
+          width="400"
+          height="300"
+          onError={(e) => {
+            e.currentTarget.src =
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F0EDE9'/%3E%3Ctext x='200' y='150' font-family='Plus Jakarta Sans' font-size='16' fill='%2358413D' text-anchor='middle'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
+          }}
+        />
 
-        <header className="flex items-start justify-between gap-gutter-md">
-          <div>
-            <h3 className="font-sans text-lg font-bold leading-tight text-on-surface">{product.name}</h3>
-            <p className="font-sans text-sm font-medium text-on-surface-variant">{product.shortSpec}</p>
-          </div>
-          <span className="font-sans text-base font-bold text-accent tabular-nums shrink-0">{formatRupiah(product.price)}</span>
-        </header>
+        {/* Wishlist / Preview button - top right */}
+        <button type="button" onClick={(e) => { e.stopPropagation(); onSelect(product.id); }} className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/50 transition-colors cursor-pointer z-20" aria-label="Preview Detail">
+          <span className="material-symbols-outlined text-xs">visibility</span>
+        </button>
 
-        {specItems.length > 0 && (
-          <div className="grid grid-cols-2 gap-gutter-sm bg-surface-container-low rounded-md p-gutter-sm font-sans text-xs font-medium text-on-surface-variant">
-            {specItems.map((item) => (
-              <div key={item.label} className="flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-lg bg-surface-container border border-outline-variant/50">
-                <span className="text-accent font-bold">{item.label}:</span>
-                <span>{item.value}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        {/* Stock badge - top left */}
+        <span className="absolute top-3 left-3 bg-black/40 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full z-20">{product.stockLabel}</span>
       </div>
 
-      <footer className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
-        <button type="button" onClick={() => onSelect(product.id)} className="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-accent text-on-primary font-sans text-sm font-semibold hover:bg-light-primary-container transition-colors duration-state-change ease-state-change active:scale-[0.98] shadow-sm hover:shadow-md cursor-pointer">
-          <span className="material-symbols-outlined text-base" aria-hidden="true">play_circle</span>
-          <span>Lihat Detail</span>
-        </button>
-        <button type="button" aria-label={`Tambah ${product.name} ke keranjang`} className="w-11 h-11 rounded-lg bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change active:scale-[0.98] flex items-center justify-center cursor-pointer">
-          <span className="material-symbols-outlined text-base" aria-hidden="true">add_shopping_cart</span>
-        </button>
-      </footer>
+      {/* Panel Konten Bawah (overlapping foto) */}
+      <div className="-mt-5 relative z-10 rounded-t-3xl p-5 bg-white text-neutral-900 dark:bg-[#111215] dark:text-white">
+        {/* Judul Produk */}
+        <h3 className="text-lg font-bold tracking-tight line-clamp-1 mb-1.5 cursor-pointer hover:underline hover:text-accent transition-colors" onClick={() => onSelect(product.id)}>
+          {product.name}
+        </h3>
+
+        {/* Dua Pill Tag */}
+        <div className="inline-flex gap-1.5 mt-1.5">
+          {pillTags.map((tag) => (
+            <span key={tag.key} className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded border border-neutral-300 dark:border-white/20 text-neutral-600 dark:text-neutral-300 bg-white/50 dark:bg-white/5">
+              {tag.label}
+            </span>
+          ))}
+        </div>
+
+        {/* Deskripsi Singkat */}
+        <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400 mt-3 line-clamp-2">
+          {product.shortSpec}
+        </p>
+
+        {/* Baris Harga & Tombol CTA */}
+        <div className="mt-5 flex items-center justify-between">
+          <div className="flex flex-col">
+            <span className="text-[10px] font-bold tracking-wider uppercase text-neutral-400">PRICE</span>
+            <span className="text-lg font-extrabold tracking-tight">{formatRupiah(product.price)}</span>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); onSelect(product.id); }}
+            className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-[#2B2D38] hover:bg-[#1F2129] dark:bg-[#B91C1C] dark:hover:bg-[#991B1B] transition-colors cursor-pointer"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
     </article>
   );
 };
