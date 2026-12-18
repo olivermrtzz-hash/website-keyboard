@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 const showcaseImages = [
-  { id: 1, src: '/images/landingpagehd.jpg', alt: 'Desk setup mechanical keyboard crimson' },
-  { id: 2, src: '/images/kb_github1.jpg', alt: 'Custom keyboard desktop' },
-  { id: 3, src: '/images/hero.jpg', alt: 'Keyboard desk setup' },
-  { id: 4, src: '/images/kb_github3.jpg', alt: 'Mechanical keyboard workspace' },
-  { id: 5, src: '/images/kb_github5.jpg', alt: 'Keyboard desk setup' },
-  { id: 6, src: '/images/kb_github6.jpg', alt: 'Custom keyboard workspace' },
-  { id: 7, src: '/images/kb_github4.jpg', alt: 'Keebvibe studio desk' },
+  { id: 1, src: '/images/forImg/bridge75.avif', alt: 'Shortcut Studio Bridge75 keyboard' },
+  { id: 2, src: '/images/forImg/dragonwelltea.jpg', alt: 'Dragon Well Tea keycaps' },
+  { id: 3, src: '/images/forImg/evo75.avif', alt: 'Evo75 mechanical keyboard' },
+  { id: 4, src: '/images/forImg/fbbafterrain.jpg', alt: 'FBB After Rain keycaps' },
+  { id: 5, src: '/images/forImg/neo75cu.avif', alt: 'Neo75 Cu keyboard kit' },
+  { id: 6, src: '/images/forImg/qk65mk3.avif', alt: 'QK65 MK3 keyboard' },
+  { id: 7, src: '/images/landingpagehd.jpg', alt: 'Keebvibe studio desk' },
+  { id: 8, src: '/images/landingpage.png', alt: 'Keebvibe desk setup' },
 ];
 
 export const CommunityShowcase = () => {
