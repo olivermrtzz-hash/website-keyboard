@@ -6,9 +6,11 @@ type ProductCardProps = {
   product: Product;
   onSelect: (id: string) => void;
   delay?: number;
+  wishlistIds: string[];
+  toggleWishlist: (id: string) => void;
 };
 
-export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) => {
+export const ProductCard = ({ product, onSelect, delay = 0, wishlistIds, toggleWishlist }: ProductCardProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -41,9 +43,9 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
           }}
         />
 
-        {/* Wishlist / Preview button - top right */}
-        <button type="button" onClick={(e) => { e.stopPropagation(); onSelect(product.id); }} className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/50 transition-colors cursor-pointer z-20" aria-label="Preview Detail">
-          <span className="material-symbols-outlined text-xs">visibility</span>
+        {/* Wishlist button - top right */}
+        <button type="button" onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }} className={`absolute top-3 right-3 w-9 h-9 rounded-full ${wishlistIds.includes(product.id) ? 'bg-[#B91C1C] text-white' : 'bg-white/10 backdrop-blur-md text-white/90'} flex items-center justify-center hover:bg-[#B91C1C] hover:text-white transition-colors duration-200 cursor-pointer z-20`} aria-label={wishlistIds.includes(product.id) ? 'Hapus dari wishlist' : 'Tambah ke wishlist'}>
+          <span className="material-symbols-outlined text-xs">favorite</span>
         </button>
 
         {/* Stock badge - top left */}

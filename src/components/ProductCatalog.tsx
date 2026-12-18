@@ -4,9 +4,11 @@ import { ProductCard } from './ProductCard';
 
 type ProductCatalogProps = {
   onProductSelect?: (id: string) => void;
+  wishlistIds: string[];
+  toggleWishlist: (id: string) => void;
 };
 
-export const ProductCatalog = ({ onProductSelect }: ProductCatalogProps) => {
+export const ProductCatalog = ({ onProductSelect, wishlistIds, toggleWishlist }: ProductCatalogProps) => {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [profileFilter, setProfileFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -127,6 +129,8 @@ export const ProductCatalog = ({ onProductSelect }: ProductCatalogProps) => {
                 product={product}
                 onSelect={onProductSelect || (() => {})}
                 delay={index * 80}
+                wishlistIds={wishlistIds}
+                toggleWishlist={toggleWishlist}
               />
             ))}
           </div>

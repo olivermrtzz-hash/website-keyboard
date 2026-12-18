@@ -4,7 +4,7 @@ function materialSymbol(name: string, className?: string) {
   return <span className={`material-symbols-outlined ${className || ''}`} aria-hidden="true">{name}</span>;
 }
 
-export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartCount }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void; cartCount: number }) => {
+export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartCount, wishlistIds }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void; cartCount: number; wishlistIds: string[] }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('hero');
   const [hoveredMenu, setHoveredMenu] = React.useState<string | null>(null);
@@ -71,6 +71,15 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartCount }: { onCar
             {cartCount > 0 && (
               <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#B91C1C] text-[10px] font-bold text-white flex items-center justify-center border border-white/20">
                 {cartCount}
+              </span>
+            )}
+          </button>
+
+          <button id="wishlist-button" type="button" onClick={() => {}} aria-label="Wishlist" className="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 text-white transition-colors duration-state-change cursor-pointer group">
+            <span className="material-symbols-outlined text-base" aria-hidden="true">favorite</span>
+            {wishlistIds.length > 0 && (
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#B91C1C] text-[10px] font-bold text-white flex items-center justify-center border border-white/20">
+                {wishlistIds.length}
               </span>
             )}
           </button>

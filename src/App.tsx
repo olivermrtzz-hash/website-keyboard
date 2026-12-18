@@ -19,6 +19,10 @@ function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string>('');
   const [cartCount, setCartCount] = useState(0);
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
+    const stored = localStorage.getItem('keebvibe-wishlist');
+    return stored ? JSON.parse(stored) : [];
+  });
   const [toast, setToast] = useState<{ msg: string; show: boolean }>({ msg: '', show: false });
 
   useEffect(() => {
@@ -62,6 +66,14 @@ function App() {
     }
   };
 
+  const toggleWishlist = (id: string) => {
+    setWishlistIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((pid) => pid !== id) : [...prev, id];
+      localStorage.setItem('keebvibe-wishlist', JSON.stringify(next));
+      return next;
+    });
+  };
+
   return (
     <div className="min-h-svh flex flex-col transition-colors duration-surface-enter ease-surface-enter">
       <AnimatePresence mode="wait">
@@ -77,6 +89,7 @@ function App() {
             isDark={isDark}
             toggleTheme={toggleTheme}
             cartCount={cartCount}
+            wishlistIds={wishlistIds}
           />
           <main className="flex-1">
             <Hero
@@ -87,7 +100,10 @@ function App() {
               onExplore={() => {
               }}
             />
-            <ProductCatalog />
+            <ProductCatalog
+              wishlistIds={wishlistIds}
+              toggleWishlist={toggleWishlist}
+            />
             <CommunityShowcase />
             <TuningLab />
           </main>
@@ -117,6 +133,8 @@ function App() {
             open={modalOpen}
             productId={selectedProductId}
             onClose={() => setModalOpen(false)}
+            wishlistIds={wishlistIds}
+            toggleWishlist={toggleWishlist}
           />
 
           {toast.show && (

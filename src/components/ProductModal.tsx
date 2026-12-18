@@ -8,13 +8,17 @@ type ProductModalProps = {
   productId: string;
   onClose: () => void;
   open: boolean;
+  wishlistIds: string[];
+  toggleWishlist: (id: string) => void;
 };
 
-export const ProductModal = ({ productId, onClose, open }: ProductModalProps) => {
+export const ProductModal = ({ productId, onClose, open, wishlistIds, toggleWishlist }: ProductModalProps) => {
   const product = PRODUCTS.find((p) => p.id === productId);
   const [qty, setQty] = useState(1);
 
   if (!product || !open) return null;
+
+  const isWishlisted = wishlistIds.includes(product.id);
 
   const handleAddToCart = () => {
     const existing = sessionStorage.getItem('keebvibe-cart');
@@ -70,6 +74,9 @@ export const ProductModal = ({ productId, onClose, open }: ProductModalProps) =>
           transition={{ duration: 0.3, ease: "easeOut" }}
           className="relative bg-surface-container-lowest rounded-xl p-gutter-lg max-w-[900px] w-full mx-gutter-md max-h-[100dvh] flex flex-col md:flex-row overflow-y-auto"
         >
+          <button type="button" onClick={() => { toggleWishlist(product.id); }} aria-label={isWishlisted ? 'Hapus dari wishlist' : 'Tambah ke wishlist'} className="absolute top-gutter-md left-gutter-md z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-inverse-surface/80 transition-colors cursor-pointer">
+            <span className={`material-symbols-outlined text-base ${isWishlisted ? 'text-[#B91C1C]' : ''}`} aria-hidden="true">favorite</span>
+          </button>
           <button type="button" onClick={onClose} aria-label="Tutup detail produk" className="absolute top-gutter-md right-gutter-md z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-inverse-surface text-inverse-on-surface hover:bg-inverse-surface/80 transition-colors cursor-pointer">
             <span className="material-symbols-outlined text-base" aria-hidden="true">close</span>
           </button>
