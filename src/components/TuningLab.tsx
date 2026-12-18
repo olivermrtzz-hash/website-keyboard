@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { formatRupiah } from '../data/products';
 
 const recipes = [
@@ -38,27 +38,28 @@ const recipes = [
   },
 ];
 
+const leftCardVariants = {
+  hidden: { opacity: 0, x: -100 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const rightCardVariants = {
+  hidden: { opacity: 0, x: 100 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const cardTransition = {
+  duration: 0.8,
+  ease: [0.22, 1, 0.36, 1] as const,
+};
+
+const viewport = { once: true, amount: 0.2 };
+
 export const TuningLab = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-    const el = sectionRef.current;
-    if (el) observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="tuning-lab"
-      ref={sectionRef}
-      className={`relative w-full bg-[#0A0A0B] border-t border-white/10 py-gutter-xl reveal ${isVisible ? 'visible' : ''} reveal-delay-2`}
+      className="relative w-full overflow-x-hidden bg-[#0A0A0B] border-t border-white/10 py-gutter-xl"
     >
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
         <div className="text-center mb-gutter-xl">
@@ -71,8 +72,17 @@ export const TuningLab = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
-          {recipes.map((recipe) => (
-            <div key={recipe.id} className="rounded-3xl overflow-hidden bg-[#131411] border border-white/10 shadow-lg flex flex-col">
+          {recipes.map((recipe, index) => (
+            <motion.div
+              key={recipe.id}
+              variants={index === 0 ? leftCardVariants : rightCardVariants}
+              initial="hidden"
+              animate="visible"
+              transition={cardTransition}
+              whileInView="visible"
+              viewport={viewport}
+              className="rounded-3xl overflow-hidden bg-[#131411] border border-white/10 shadow-lg flex flex-col"
+            >
               <div className="relative h-64">
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0B] to-transparent" />
                 <img src={recipe.items[0].src} alt={recipe.items[0].name} className="w-full h-full object-cover object-center" />
@@ -120,7 +130,6 @@ export const TuningLab = () => {
                   <span className="font-sans text-sm font-bold text-accent">{formatRupiah(recipe.total)}</span>
                   <button
                     onClick={() => {
-                      // Add to cart logic would go here
                       const existing = sessionStorage.getItem('keebvibe-cart');
                       const cart = existing ? JSON.parse(existing) : [];
                       recipe.items.forEach((item) => {
@@ -142,7 +151,7 @@ export const TuningLab = () => {
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
