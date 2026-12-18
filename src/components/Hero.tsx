@@ -63,7 +63,7 @@ export const Hero = ({ onProductSelect, onExplore }: HeroProps) => {
           variants={itemVariants}
           className="font-sans text-lg md:text-xl font-medium text-neutral-200 mt-4 max-w-2xl mx-auto"
         >
-          Presisi CNC aluminium merah crimson dengan karakter suara taktil yang solid.
+          Where every keyboard has its own home
         </motion.p>
         <motion.div
           variants={itemVariants}
@@ -75,7 +75,7 @@ export const Hero = ({ onProductSelect, onExplore }: HeroProps) => {
             className="inline-flex items-center justify-center rounded-full px-7 py-3 font-sans text-base font-semibold bg-[#B91C1C] text-white hover:bg-[#991B1B] transition-colors duration-state-change ease-state-change shadow-lg hover:shadow-[0_0_30px_rgba(184,67,43,0.4)] cursor-pointer"
           >
             <span className="material-symbols-outlined text-base" aria-hidden="true">
-              play_circle
+              arrow_forward
             </span>
             <span>Lihat Detail</span>
           </button>
