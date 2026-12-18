@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PRODUCTS, formatRupiah } from '../data/products';
 
@@ -7,42 +6,25 @@ type CartItem = { id: string; qty: number };
 type CartDrawerProps = {
   open: boolean;
   onClose: () => void;
-  setCartCount: (n: number) => void;
+  cartItems: CartItem[];
+  setCartItems: React.Dispatch<React.SetStateAction<CartItem[]>>;
   onCheckout: () => void;
 };
 
-export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDrawerProps) => {
-  const [cart, setCart] = useState<CartItem[]>([]);
-
-  useEffect(() => {
-    const stored = sessionStorage.getItem('keebvibe-cart');
-    if (stored) setCart(JSON.parse(stored));
-  }, []);
-
-  useEffect(() => {
-    setCartCount(cart.reduce((s, i) => s + i.qty, 0));
-  }, [cart, setCartCount]);
-
-  const total = cart.reduce((sum: number, item: CartItem) => {
+export const CartDrawer = ({ open, onClose, cartItems, setCartItems, onCheckout }: CartDrawerProps) => {
+  const total = cartItems.reduce((sum: number, item: CartItem) => {
     const p = PRODUCTS.find((x) => x.id === item.id);
     return sum + (p ? p.price * item.qty : 0);
   }, 0);
 
-  const itemCount = cart.reduce((sum: number, item: CartItem) => sum + item.qty, 0);
+  const itemCount = cartItems.reduce((sum: number, item: CartItem) => sum + item.qty, 0);
 
   const removeItem = (id: string) => {
-    setCart((prev) => {
-      const next = prev.filter((i) => i.id !== id);
-      sessionStorage.setItem('keebvibe-cart', JSON.stringify(next));
-      sessionStorage.setItem('keebvibe-cart-count', String(next.reduce((s, i) => s + i.qty, 0)));
-      return next;
-    });
+    setCartItems(cartItems.filter((i) => i.id !== id));
   };
 
   const clearCart = () => {
-    setCart([]);
-    sessionStorage.removeItem('keebvibe-cart');
-    sessionStorage.removeItem('keebvibe-cart-count');
+    setCartItems([]);
   };
 
   const backdropVariants = {
@@ -88,7 +70,7 @@ export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDraw
               </div>
 
               <div className="flex-1 overflow-y-auto no-scrollbar px-gutter-lg py-gutter-md">
-                {cart.length === 0 ? (
+                {cartItems.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-gutter-xl text-center">
                     <span className="material-symbols-outlined text-lg text-on-surface-variant mb-gutter-md" aria-hidden="true">shopping_cart</span>
                     <h3 className="font-sans text-base font-semibold text-on-surface">Keranjang masih kosong</h3>
@@ -96,7 +78,7 @@ export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDraw
                   </div>
                 ) : (
                   <div className="flex flex-col gap-gutter-md">
-                    {cart.map((item) => {
+                    {cartItems.map((item) => {
                       const p = PRODUCTS.find((x) => x.id === item.id);
                       if (!p) return null;
                       return (
@@ -114,7 +96,7 @@ export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDraw
                                 <span className="material-symbols-outlined text-xs" aria-hidden="true">remove</span>
                               </button>
                               <span className="font-sans text-xs font-medium text-on-surface w-8 text-center">{item.qty}</span>
-                              <button type="button" onClick={() => setCart((prev) => { const n = prev.map(i => i.id === item.id ? { ...i, qty: i.qty + 1 } : i); sessionStorage.setItem('keebvibe-cart', JSON.stringify(n)); sessionStorage.setItem('keebvibe-cart-count', String(n.reduce((s, i) => s + i.qty, 0))); return n; })} className="w-11 h-11 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer text-xs" aria-label={`Tambah ${p.name}`}>
+                              <button type="button" onClick={() => setCartItems(cartItems.map(i => i.id === item.id ? { ...i, qty: i.qty + 1 } : i))} className="w-11 h-11 rounded-full bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors cursor-pointer text-xs" aria-label={`Tambah ${p.name}`}>
                                 <span className="material-symbols-outlined text-xs" aria-hidden="true">add</span>
                               </button>
                             </div>
@@ -126,7 +108,7 @@ export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDraw
                 )}
               </div>
 
-              {cart.length > 0 && (
+              {cartItems.length > 0 && (
                 <div className="border-t border-outline-variant/50 px-gutter-lg py-gutter-md">
                   <div className="flex items-center justify-between mb-gutter-md">
                     <span className="font-sans text-xs font-semibold text-on-surface-variant">Total ({itemCount} item)</span>

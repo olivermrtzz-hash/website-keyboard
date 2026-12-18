@@ -8,9 +8,10 @@ type ProductCardProps = {
   delay?: number;
   wishlistIds: string[];
   toggleWishlist: (id: string) => void;
+  onAddToCart: (id: string, qty?: number) => void;
 };
 
-export const ProductCard = ({ product, onSelect, delay = 0, wishlistIds, toggleWishlist }: ProductCardProps) => {
+export const ProductCard = ({ product, onSelect, delay = 0, wishlistIds, toggleWishlist, onAddToCart }: ProductCardProps) => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -30,18 +31,7 @@ export const ProductCard = ({ product, onSelect, delay = 0, wishlistIds, toggleW
     >
       {/* Area Foto Produk */}
       <div className="relative h-52 aspect-[4/3] bg-gradient-to-br from-neutral-200 to-neutral-300 dark:from-[#1E222B] dark:to-[#12151C] group-hover:scale-105 transition-transform duration-500 ease-state-change cursor-pointer overflow-hidden" onClick={() => onSelect(product.id)}>
-        <img
-          src={product.image}
-          alt={product.name}
-          className="w-full h-full object-cover object-center opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-          loading="lazy"
-          width="400"
-          height="300"
-          onError={(e) => {
-            e.currentTarget.src =
-              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F0EDE9'/%3E%3Ctext x='200' y='150' font-family='Plus Jakarta Sans' font-size='16' fill='%2358413D' text-anchor='middle'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E";
-          }}
-        />
+        <img src={product.image} alt={product.name} className="w-full h-full object-cover object-center opacity-90 group-hover:opacity-100 transition-opacity duration-300" loading="lazy" width="400" height="300" onError={(e) => { e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23F0EDE9'/%3E%3Ctext x='200' y='150' font-family='Plus Jakarta Sans' font-size='16' fill='%2358413D' text-anchor='middle'%3EGambar tidak tersedia%3C/text%3E%3C/svg%3E"; }} />
 
         {/* Wishlist button - top right */}
         <button type="button" onClick={(e) => { e.stopPropagation(); toggleWishlist(product.id); }} className={`absolute top-3 right-3 w-9 h-9 rounded-full ${wishlistIds.includes(product.id) ? 'bg-[#B91C1C] text-white' : 'bg-white/10 backdrop-blur-md text-white/90'} flex items-center justify-center hover:bg-[#B91C1C] hover:text-white transition-colors duration-200 cursor-pointer z-20`} aria-label={wishlistIds.includes(product.id) ? 'Hapus dari wishlist' : 'Tambah ke wishlist'}>
@@ -83,17 +73,7 @@ export const ProductCard = ({ product, onSelect, delay = 0, wishlistIds, toggleW
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              const existing = sessionStorage.getItem('keebvibe-cart');
-              const cart = existing ? JSON.parse(existing) : [];
-              const itemIndex = cart.findIndex((i: { id: string; qty: number }) => i.id === product.id);
-              if (itemIndex >= 0) {
-                cart[itemIndex].qty += 1;
-              } else {
-                cart.push({ id: product.id, qty: 1 });
-              }
-              sessionStorage.setItem('keebvibe-cart', JSON.stringify(cart));
-              sessionStorage.setItem('keebvibe-cart-count', String(cart.reduce((sum: number, i: { qty: number }) => sum + i.qty, 0)));
-              window.dispatchEvent(new CustomEvent('keebvibe-toast', { detail: { msg: `${product.name} ditambahkan ke Keranjang` } }));
+              onAddToCart(product.id);
             }}
             className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] transition-colors cursor-pointer"
           >

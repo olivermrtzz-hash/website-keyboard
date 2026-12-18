@@ -2,17 +2,16 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PRODUCTS, formatRupiah } from '../data/products';
 
-type CartItem = { id: string; qty: number };
-
 type ProductModalProps = {
   productId: string;
   onClose: () => void;
   open: boolean;
   wishlistIds: string[];
   toggleWishlist: (id: string) => void;
+  onAddToCart: (id: string, qty?: number) => void;
 };
 
-export const ProductModal = ({ productId, onClose, open, wishlistIds, toggleWishlist }: ProductModalProps) => {
+export const ProductModal = ({ productId, onClose, open, wishlistIds, toggleWishlist, onAddToCart }: ProductModalProps) => {
   const product = PRODUCTS.find((p) => p.id === productId);
   const [qty, setQty] = useState(1);
 
@@ -21,17 +20,7 @@ export const ProductModal = ({ productId, onClose, open, wishlistIds, toggleWish
   const isWishlisted = wishlistIds.includes(product.id);
 
   const handleAddToCart = () => {
-    const existing = sessionStorage.getItem('keebvibe-cart');
-    const cart = existing ? JSON.parse(existing) : [];
-    const itemIndex = cart.findIndex((i: { id: string; qty: number }) => i.id === product.id);
-    if (itemIndex >= 0) {
-      cart[itemIndex].qty += qty;
-    } else {
-      cart.push({ id: product.id, qty });
-    }
-    sessionStorage.setItem('keebvibe-cart', JSON.stringify(cart));
-    sessionStorage.setItem('keebvibe-cart-count', String(cart.reduce((sum: number, i: CartItem) => sum + i.qty, 0)));
-    window.dispatchEvent(new CustomEvent('keebvibe-toast', { detail: { msg: `${product.name} (${qty}x) ditambahkan ke Keranjang` } }));
+    onAddToCart(product.id, qty);
     onClose();
   };
 

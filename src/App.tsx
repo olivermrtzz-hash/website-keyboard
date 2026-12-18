@@ -11,6 +11,8 @@ import { CartDrawer } from './components/CartDrawer';
 import { CheckoutDrawer } from './components/CheckoutDrawer';
 import { ProductModal } from './components/ProductModal';
 
+type CartItem = { id: string; qty: number };
+
 function App() {
   const [isDark, setIsDark] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -18,7 +20,10 @@ function App() {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string>('');
-  const [cartCount, setCartCount] = useState(0);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    const stored = sessionStorage.getItem('keebvibe-cart');
+    return stored ? JSON.parse(stored) : [];
+  });
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     const stored = localStorage.getItem('keebvibe-wishlist');
     return stored ? JSON.parse(stored) : [];
@@ -37,13 +42,12 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
+    sessionStorage.setItem('keebvibe-cart', JSON.stringify(cartItems));
+  }, [cartItems]);
 
   useEffect(() => {
-    const stored = sessionStorage.getItem('keebvibe-cart-count');
-    if (stored) setCartCount(parseInt(stored, 10));
+    const timer = setTimeout(() => setIsLoaded(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -74,6 +78,16 @@ function App() {
     });
   };
 
+  const onAddToCart = (id: string, qty = 1) => {
+    setCartItems((prev) => {
+      const next = prev.map((i) => (i.id === id ? { ...i, qty: i.qty + qty } : i));
+      if (!prev.find((i) => i.id === id)) {
+        next.push({ id, qty });
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="min-h-svh flex flex-col transition-colors duration-surface-enter ease-surface-enter">
       <AnimatePresence mode="wait">
@@ -88,7 +102,7 @@ function App() {
             onCartToggle={() => setCartOpen((p) => !p)}
             isDark={isDark}
             toggleTheme={toggleTheme}
-            cartCount={cartCount}
+            cartItems={cartItems}
             wishlistIds={wishlistIds}
           />
           <main className="flex-1">
@@ -103,16 +117,18 @@ function App() {
             <ProductCatalog
               wishlistIds={wishlistIds}
               toggleWishlist={toggleWishlist}
+              onAddToCart={onAddToCart}
             />
             <CommunityShowcase />
-            <TuningLab />
+            <TuningLab onAddToCart={onAddToCart} />
           </main>
           <Footer />
 
           <CartDrawer
             open={cartOpen}
             onClose={() => setCartOpen(false)}
-            setCartCount={setCartCount}
+            cartItems={cartItems}
+            setCartItems={setCartItems}
             onCheckout={() => {
               setCartOpen(false);
               setCheckoutOpen(true);
@@ -135,6 +151,7 @@ function App() {
             onClose={() => setModalOpen(false)}
             wishlistIds={wishlistIds}
             toggleWishlist={toggleWishlist}
+            onAddToCart={onAddToCart}
           />
 
           {toast.show && (

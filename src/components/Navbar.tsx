@@ -4,7 +4,10 @@ function materialSymbol(name: string, className?: string) {
   return <span className={`material-symbols-outlined ${className || ''}`} aria-hidden="true">{name}</span>;
 }
 
-export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartCount, wishlistIds }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void; cartCount: number; wishlistIds: string[] }) => {
+type CartItem = { id: string; qty: number };
+
+export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartItems, wishlistIds }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void; cartItems: CartItem[]; wishlistIds: string[] }) => {
+  const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const [activeSection, setActiveSection] = React.useState('hero');
   const [hoveredMenu, setHoveredMenu] = React.useState<string | null>(null);

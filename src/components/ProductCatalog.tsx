@@ -6,9 +6,10 @@ type ProductCatalogProps = {
   onProductSelect?: (id: string) => void;
   wishlistIds: string[];
   toggleWishlist: (id: string) => void;
+  onAddToCart: (id: string, qty?: number) => void;
 };
 
-export const ProductCatalog = ({ onProductSelect, wishlistIds, toggleWishlist }: ProductCatalogProps) => {
+export const ProductCatalog = ({ onProductSelect, wishlistIds, toggleWishlist, onAddToCart }: ProductCatalogProps) => {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [profileFilter, setProfileFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -131,6 +132,7 @@ export const ProductCatalog = ({ onProductSelect, wishlistIds, toggleWishlist }:
                 delay={index * 80}
                 wishlistIds={wishlistIds}
                 toggleWishlist={toggleWishlist}
+                onAddToCart={onAddToCart}
               />
             ))}
           </div>

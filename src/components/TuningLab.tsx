@@ -7,9 +7,9 @@ const recipes = [
     title: 'The Deep Thocky Signature',
     subtitle: 'Bass bulat, deep, dan nyaman untuk sesi mengetik panjang',
     items: [
-      { label: 'Keyboard Kit', src: '/images/forImg/bridge75.avif', name: 'Shortcut Studio Bridge75', price: 1350000 },
-      { label: 'Switches', src: '/images/forImg/vertexv1.avif', name: 'Vertex V1 Linear — Hand-Lubed', price: 400000 },
-      { label: 'Keycaps', src: '/images/forImg/fbbafterrain.jpg', name: 'FBB After Rain Thick PBT', price: 800000 },
+      { label: 'Keyboard Kit', id: 'bridge75', src: '/images/forImg/bridge75.avif', name: 'Shortcut Studio Bridge75', price: 1350000 },
+      { label: 'Switches', id: 'vertexv1', src: '/images/forImg/vertexv1.avif', name: 'Vertex V1 Linear — Hand-Lubed', price: 400000 },
+      { label: 'Keycaps', id: 'fbbafterrain', src: '/images/forImg/fbbafterrain.jpg', name: 'FBB After Rain Thick PBT', price: 800000 },
     ],
     meter: [
       { label: 'Thock Depth', value: 95 },
@@ -24,9 +24,9 @@ const recipes = [
     title: 'Creamy Marble Build',
     subtitle: 'Suara creamy lembut seperti kelereng, cocok untuk typing ringan',
     items: [
-      { label: 'Keyboard Kit', src: '/images/forImg/evo75.avif', name: 'Evo75 Mechanical Keyboard', price: 2700000 },
-      { label: 'Switches', src: '/images/forImg/gateronoilking.jpg', name: 'Gateron Oil King (Pre-lubed)', price: 300000 },
-      { label: 'Keycaps', src: '/images/forImg/dragonwelltea.jpg', name: 'Dragon Well Tea PBT', price: 800000 },
+      { label: 'Keyboard Kit', id: 'evo75', src: '/images/forImg/evo75.avif', name: 'Evo75 Mechanical Keyboard', price: 2700000 },
+      { label: 'Switches', id: 'gateronoilking', src: '/images/forImg/gateronoilking.jpg', name: 'Gateron Oil King (Pre-lubed)', price: 300000 },
+      { label: 'Keycaps', id: 'dragonwelltea', src: '/images/forImg/dragonwelltea.jpg', name: 'Dragon Well Tea PBT', price: 800000 },
     ],
     meter: [
       { label: 'Thock Depth', value: 70 },
@@ -44,7 +44,7 @@ const cardStyle = (index: number, visible: boolean) => ({
   transition: 'opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1)',
 });
 
-export const TuningLab = () => {
+export const TuningLab = ({ onAddToCart }: { onAddToCart: (id: string, qty?: number) => void }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -130,18 +130,9 @@ export const TuningLab = () => {
                   <span className="font-sans text-sm font-bold text-accent">{formatRupiah(recipe.total)}</span>
                   <button
                     onClick={() => {
-                      const existing = sessionStorage.getItem('keebvibe-cart');
-                      const cart = existing ? JSON.parse(existing) : [];
                       recipe.items.forEach((item) => {
-                        const idx = cart.findIndex((i: any) => i.id === recipe.id + '-' + item.label);
-                        if (idx >= 0) {
-                          cart[idx].qty += 1;
-                        } else {
-                          cart.push({ id: recipe.id + '-' + item.label, name: item.name, price: item.price, qty: 1, image: item.src });
-                        }
+                        onAddToCart(item.id, 1);
                       });
-                      sessionStorage.setItem('keebvibe-cart', JSON.stringify(cart));
-                      sessionStorage.setItem('keebvibe-cart-count', String(cart.reduce((s: number, i: any) => s + i.qty, 0)));
                       alert('Paket lengkap ditambahkan ke keranjang!');
                     }}
                     className="inline-flex items-center gap-gutter-xs px-3 py-2 rounded-full bg-accent text-white text-xs font-semibold hover:bg-[#991B1B] transition-colors cursor-pointer"
