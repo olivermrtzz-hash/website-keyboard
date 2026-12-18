@@ -7,16 +7,21 @@ type CartItem = { id: string; qty: number };
 type CartDrawerProps = {
   open: boolean;
   onClose: () => void;
+  setCartCount: (n: number) => void;
+  onCheckout: () => void;
 };
 
-export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
+export const CartDrawer = ({ open, onClose, setCartCount, onCheckout }: CartDrawerProps) => {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [toast, setToast] = useState<{ msg: string; show: boolean }>({ msg: '', show: false });
 
   useEffect(() => {
     const stored = sessionStorage.getItem('keebvibe-cart');
     if (stored) setCart(JSON.parse(stored));
   }, []);
+
+  useEffect(() => {
+    setCartCount(cart.reduce((s, i) => s + i.qty, 0));
+  }, [cart, setCartCount]);
 
   const total = cart.reduce((sum: number, item: CartItem) => {
     const p = PRODUCTS.find((x) => x.id === item.id);
@@ -38,15 +43,6 @@ export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
     setCart([]);
     sessionStorage.removeItem('keebvibe-cart');
     sessionStorage.removeItem('keebvibe-cart-count');
-  };
-
-  const checkout = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (cart.length === 0) return;
-    setToast({ msg: 'Pesanan Anda telah kami terima. Kami akan segera menghubungi Anda untuk konfirmasi.', show: true });
-    setTimeout(() => setToast({ msg: '', show: false }), 4000);
-    clearCart();
-    onClose();
   };
 
   const backdropVariants = {
@@ -136,15 +132,15 @@ export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
                     <span className="font-sans text-xs font-semibold text-on-surface-variant">Total ({itemCount} item)</span>
                     <span className="font-sans text-lg font-bold text-on-surface tabular-nums">{formatRupiah(total)}</span>
                   </div>
-                  <form onSubmit={checkout} className="flex flex-col gap-gutter-sm">
-                    <input type="text" placeholder="Nama Anda" required className="w-full px-gutter-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-accent focus:outline-none transition-colors font-sans text-sm font-medium" />
-                    <input type="text" placeholder="Nomor WhatsApp" required className="w-full px-gutter-md py-2.5 rounded-lg bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-accent focus:outline-none transition-colors font-sans text-sm font-medium" />
-                    <button type="submit" className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-accent text-on-primary font-sans text-base font-semibold hover:bg-light-primary-container transition-colors duration-state-change ease-state-change active:scale-[0.98] cursor-pointer">
-                      <span className="material-symbols-outlined text-base" aria-hidden="true">send</span>
-                      <span>Checkout via WhatsApp</span>
-                    </button>
-                  </form>
-                  <button type="button" onClick={clearCart} className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant font-sans text-base font-semibold hover:bg-surface-container-high transition-colors duration-state-change active:scale-[0.98] cursor-pointer">
+                  <button
+                    type="button"
+                    onClick={() => { onClose(); onCheckout(); }}
+                    className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-accent text-white font-sans text-base font-semibold hover:bg-[#991B1B] transition-colors duration-state-change ease-state-change active:scale-[0.98] cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-base" aria-hidden="true">payment</span>
+                    <span>Lanjut ke Pembayaran</span>
+                  </button>
+                  <button type="button" onClick={clearCart} className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface-container text-on-surface border border-outline-variant font-sans text-base font-semibold hover:bg-surface-container-high transition-colors duration-state-change active:scale-[0.98] cursor-pointer mt-gutter-sm">
                     <span className="material-symbols-outlined text-base" aria-hidden="true">delete</span>
                     <span>Kosongkan Keranjang</span>
                   </button>
@@ -152,13 +148,6 @@ export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
               )}
             </div>
           </motion.div>
-
-          {toast.show && (
-            <div id="toast" className="fixed bottom-gutter-lg right-gutter-lg z-50 bg-inverse-surface text-inverse-on-surface px-gutter-lg py-gutter-md rounded-full shadow-lg flex items-center gap-gutter-sm">
-              <span className="material-symbols-outlined text-base text-secondary-container" aria-hidden="true">check_circle</span>
-              <span className="font-sans text-sm font-medium">{toast.msg}</span>
-            </div>
-          )}
         </>
       )}
     </AnimatePresence>

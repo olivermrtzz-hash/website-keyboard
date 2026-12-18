@@ -4,16 +4,10 @@ function materialSymbol(name: string, className?: string) {
   return <span className={`material-symbols-outlined ${className || ''}`} aria-hidden="true">{name}</span>;
 }
 
-export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void }) => {
+export const Navbar = ({ onCartToggle, isDark, toggleTheme, cartCount }: { onCartToggle: () => void; isDark: boolean; toggleTheme: () => void; cartCount: number }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
-  const [cartCount, setCartCount] = React.useState(0);
   const [activeSection, setActiveSection] = React.useState('hero');
   const [hoveredMenu, setHoveredMenu] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    const stored = sessionStorage.getItem('keebvibe-cart-count');
-    if (stored) setCartCount(parseInt(stored, 10));
-  }, []);
 
   const underlineStyle = (isActive: boolean, isHovered: boolean) => ({
     position: 'absolute' as const,
@@ -37,7 +31,7 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
   const menuItems = [
     { id: 'hero', label: 'Beranda', href: '#hero' },
     { id: 'katalog', label: 'Katalog', href: '#katalog' },
-    { id: 'tuning', label: 'Tuning Lab', href: '#tuning' },
+    { id: 'tuning', label: 'Tuning Lab', href: '#tuning-lab' },
   ];
 
   return (
@@ -71,9 +65,14 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
         </nav>
 
         <div className="flex items-center gap-gutter-sm">
-          <button id="cart-button" type="button" onClick={onCartToggle} aria-label="Buka keranjang belanja" className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 font-sans text-sm font-semibold text-white transition-colors duration-state-change ease-state-change tabular-nums">
+          <button id="cart-button" type="button" onClick={onCartToggle} aria-label="Buka keranjang belanja" className="relative inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 font-sans text-sm font-semibold text-white transition-colors duration-state-change ease-state-change tabular-nums">
             <span className="material-symbols-outlined text-base" aria-hidden="true">shopping_bag</span>
             <span>Keranjang (<span id="cart-count">{cartCount}</span>)</span>
+            {cartCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#B91C1C] text-[10px] font-bold text-white flex items-center justify-center border border-white/20">
+                {cartCount}
+              </span>
+            )}
           </button>
 
           <button id="theme-toggle" type="button" onClick={toggleTheme} aria-label={isDark ? 'Ganti ke Light Mode' : 'Ganti ke Dark Mode'} className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 text-white transition-colors duration-state-change cursor-pointer">
@@ -91,7 +90,7 @@ export const Navbar = ({ onCartToggle, isDark, toggleTheme }: { onCartToggle: ()
           <nav aria-label="Navigasi seluler" className="flex flex-col gap-gutter-sm">
             <a href="#hero" onClick={() => { setActiveSection('hero'); setMobileMenuOpen(false); }} className="block font-sans text-base font-medium text-white py-gutter-sm">Beranda</a>
             <a href="#katalog" onClick={() => { setActiveSection('katalog'); setMobileMenuOpen(false); }} className="block font-sans text-base font-medium text-white/80 py-gutter-sm">Katalog</a>
-            <a href="#tuning" onClick={() => { setActiveSection('tuning'); setMobileMenuOpen(false); }} className="block font-sans text-base font-medium text-white/80 py-gutter-sm">Tuning Lab</a>
+            <a href="#tuning-lab" onClick={() => { setActiveSection('tuning'); setMobileMenuOpen(false); }} className="block font-sans text-base font-medium text-white/80 py-gutter-sm">Tuning Lab</a>
             <button onClick={() => { setMobileMenuOpen(false); onCartToggle(); }} className="block font-sans text-base font-medium text-white py-gutter-sm text-left">Keranjang ({cartCount})</button>
           </nav>
         </div>

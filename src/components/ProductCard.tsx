@@ -79,7 +79,20 @@ export const ProductCard = ({ product, onSelect, delay = 0 }: ProductCardProps) 
           </div>
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onSelect(product.id); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              const existing = sessionStorage.getItem('keebvibe-cart');
+              const cart = existing ? JSON.parse(existing) : [];
+              const itemIndex = cart.findIndex((i: { id: string; qty: number }) => i.id === product.id);
+              if (itemIndex >= 0) {
+                cart[itemIndex].qty += 1;
+              } else {
+                cart.push({ id: product.id, qty: 1 });
+              }
+              sessionStorage.setItem('keebvibe-cart', JSON.stringify(cart));
+              sessionStorage.setItem('keebvibe-cart-count', String(cart.reduce((sum: number, i: { qty: number }) => sum + i.qty, 0)));
+              window.dispatchEvent(new CustomEvent('keebvibe-toast', { detail: { msg: `${product.name} ditambahkan ke Keranjang` } }));
+            }}
             className="rounded-xl px-5 py-2.5 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-[#991B1B] transition-colors cursor-pointer"
           >
             Add to Cart

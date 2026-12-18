@@ -5,11 +5,21 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProductCatalog } from './components/ProductCatalog';
 import { CommunityShowcase } from './components/CommunityShowcase';
+import { TuningLab } from './components/TuningLab';
 import { Footer } from './components/Footer';
+import { CartDrawer } from './components/CartDrawer';
+import { CheckoutDrawer } from './components/CheckoutDrawer';
+import { ProductModal } from './components/ProductModal';
 
 function App() {
   const [isDark, setIsDark] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedProductId, setSelectedProductId] = useState<string>('');
+  const [cartCount, setCartCount] = useState(0);
+  const [toast, setToast] = useState<{ msg: string; show: boolean }>({ msg: '', show: false });
 
   useEffect(() => {
     const stored = localStorage.getItem('keebvibe-theme');
@@ -25,6 +35,20 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const stored = sessionStorage.getItem('keebvibe-cart-count');
+    if (stored) setCartCount(parseInt(stored, 10));
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: CustomEvent) => {
+      setToast({ msg: e.detail.msg, show: true });
+      setTimeout(() => setToast({ msg: '', show: false }), 3500);
+    };
+    window.addEventListener('keebvibe-toast', handler as EventListener);
+    return () => window.removeEventListener('keebvibe-toast', handler as EventListener);
   }, []);
 
   const toggleTheme = () => {
@@ -48,13 +72,61 @@ function App() {
           transition={{ duration: 0.22, ease: "easeInOut" }}
           className={isLoaded ? "page-enter" : "opacity-0"}
         >
-          <Navbar onCartToggle={() => {}} isDark={isDark} toggleTheme={toggleTheme} />
+          <Navbar
+            onCartToggle={() => setCartOpen((p) => !p)}
+            isDark={isDark}
+            toggleTheme={toggleTheme}
+            cartCount={cartCount}
+          />
           <main className="flex-1">
-            <Hero onProductSelect={() => {}} onExplore={() => {}} />
+            <Hero
+              onProductSelect={(id) => {
+                setSelectedProductId(id);
+                setModalOpen(true);
+              }}
+              onExplore={() => {
+              }}
+            />
             <ProductCatalog />
             <CommunityShowcase />
+            <TuningLab />
           </main>
           <Footer />
+
+          <CartDrawer
+            open={cartOpen}
+            onClose={() => setCartOpen(false)}
+            setCartCount={setCartCount}
+            onCheckout={() => {
+              setCartOpen(false);
+              setCheckoutOpen(true);
+            }}
+          />
+
+          <CheckoutDrawer
+            open={checkoutOpen}
+            onClose={() => setCheckoutOpen(false)}
+            onComplete={() => {
+              setCheckoutOpen(false);
+              setToast({ msg: 'Pesanan berhasil dibuat. Kami akan segera menghubungi Anda.', show: true });
+              setTimeout(() => setToast({ msg: '', show: false }), 3500);
+            }}
+          />
+
+          <ProductModal
+            open={modalOpen}
+            productId={selectedProductId}
+            onClose={() => setModalOpen(false)}
+          />
+
+          {toast.show && (
+            <div id="app-toast" className="fixed bottom-gutter-lg right-gutter-lg z-60 bg-inverse-surface text-inverse-on-surface px-gutter-lg py-gutter-md rounded-full shadow-lg flex items-center gap-gutter-sm animate-in fade-in slide-in-from-right-2 duration-300">
+              <span className="material-symbols-outlined text-base text-secondary-container" aria-hidden="true">
+                check_circle
+              </span>
+              <span className="font-sans text-sm font-medium">{toast.msg}</span>
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
     </div>

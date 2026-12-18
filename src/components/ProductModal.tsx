@@ -7,13 +7,14 @@ type CartItem = { id: string; qty: number };
 type ProductModalProps = {
   productId: string;
   onClose: () => void;
+  open: boolean;
 };
 
-export const ProductModal = ({ productId, onClose }: ProductModalProps) => {
+export const ProductModal = ({ productId, onClose, open }: ProductModalProps) => {
   const product = PRODUCTS.find((p) => p.id === productId);
   const [qty, setQty] = useState(1);
 
-  if (!product) return null;
+  if (!product || !open) return null;
 
   const handleAddToCart = () => {
     const existing = sessionStorage.getItem('keebvibe-cart');
@@ -26,6 +27,7 @@ export const ProductModal = ({ productId, onClose }: ProductModalProps) => {
     }
     sessionStorage.setItem('keebvibe-cart', JSON.stringify(cart));
     sessionStorage.setItem('keebvibe-cart-count', String(cart.reduce((sum: number, i: CartItem) => sum + i.qty, 0)));
+    window.dispatchEvent(new CustomEvent('keebvibe-toast', { detail: { msg: `${product.name} (${qty}x) ditambahkan ke Keranjang` } }));
     onClose();
   };
 
