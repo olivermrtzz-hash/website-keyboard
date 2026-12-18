@@ -26,7 +26,7 @@ export const Footer = () => {
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-display text-display-lg-mobile md:text-display-lg font-extrabold tracking-tight text-on-surface">KEEBVIBE</span>
-          <span className="font-sans text-base font-medium text-on-surface-variant">Studio keyboard mekanikal custom · Hand-lubed dan direkam tanpa manipulasi EQ</span>
+          <span className="font-sans text-base font-medium text-on-surface-variant">Custom Mechanical Keyboard Studio - Precise Hand-lubed & Real Acoustic</span>
         </div>
         <div className="flex flex-wrap items-center gap-gutter-lg font-sans text-xs font-medium text-on-surface-variant">
           <span>IG: @keebvibe.id</span>
