@@ -40,8 +40,8 @@ const recipes = [
 
 const cardStyle = (index: number, visible: boolean) => ({
   opacity: visible ? 1 : 0,
-  transform: visible ? 'translateX(0px)' : index === 0 ? 'translateX(-80px)' : 'translateX(80px)',
-  transition: 'opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1)',
+  transform: visible ? 'translateX(0px)' : index === 0 ? 'translateX(-120px)' : 'translateX(120px)',
+  transition: 'opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), transform 900ms cubic-bezier(0.16, 1, 0.3, 1)',
 });
 
 export const TuningLab = () => {
@@ -51,20 +51,13 @@ export const TuningLab = () => {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
-      { threshold: 0.05 }
+      { threshold: 0.25 }
     );
     const el = sectionRef.current;
     if (el) observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 800);
-    return () => clearTimeout(timer);
   }, []);
 
   return (
