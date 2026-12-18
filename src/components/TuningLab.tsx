@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { formatRupiah } from '../data/products';
 
 const recipes = [
@@ -38,27 +38,39 @@ const recipes = [
   },
 ];
 
-const leftCardVariants = {
-  hidden: { opacity: 0, x: -100 },
-  visible: { opacity: 1, x: 0 },
-};
-
-const rightCardVariants = {
-  hidden: { opacity: 0, x: 100 },
-  visible: { opacity: 1, x: 0 },
-};
-
-const cardTransition = {
-  duration: 0.8,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
-
-const viewport = { once: true, amount: 0.2 };
+const cardStyle = (index: number, visible: boolean) => ({
+  opacity: visible ? 1 : 0,
+  transform: visible ? 'translateX(0px)' : index === 0 ? 'translateX(-80px)' : 'translateX(80px)',
+  transition: 'opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1)',
+});
 
 export const TuningLab = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    const el = sectionRef.current;
+    if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section
       id="tuning-lab"
+      ref={sectionRef}
       className="relative w-full overflow-x-hidden bg-[#0A0A0B] border-t border-white/10 py-gutter-xl"
     >
       <div className="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
@@ -73,15 +85,10 @@ export const TuningLab = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
           {recipes.map((recipe, index) => (
-            <motion.div
+            <div
               key={recipe.id}
-              variants={index === 0 ? leftCardVariants : rightCardVariants}
-              initial="hidden"
-              animate="visible"
-              transition={cardTransition}
-              whileInView="visible"
-              viewport={viewport}
               className="rounded-3xl overflow-hidden bg-[#131411] border border-white/10 shadow-lg flex flex-col"
+              style={cardStyle(index, isVisible)}
             >
               <div className="relative h-64">
                 <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0B] to-transparent" />
@@ -151,7 +158,7 @@ export const TuningLab = () => {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
